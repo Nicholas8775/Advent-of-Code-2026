@@ -9,6 +9,13 @@ waypoint_modular_map = {
     'v': 5
 }
 
-program = 'r' + input_waypoints.readline()
+program = 'r' + input_waypoints.readline().strip()
 
-print(program)
+total = 0
+for i in range(1, len(program)):
+    dist = waypoint_modular_map[program[i]] - waypoint_modular_map[program[i-1]]
+    if dist < 1:
+        dist = 6 + dist
+    total += dist
+
+print(total)
